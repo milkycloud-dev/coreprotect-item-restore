@@ -1,17 +1,17 @@
-name: Release
+name: Build Check
 
 on:
   push:
-    tags: ["v*"]
+    branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 env:
   APP: cp_restore
   ENTRY: cp_restore.py
-  TITLE: CoreProtect Item Restore
   PYI_FLAGS: --console --hidden-import javaobj.v1
 
 jobs:
@@ -50,42 +50,3 @@ jobs:
           icon=""
           if [ "${{ matrix.platform }}" = "Windows" ] && [ -f icon.ico ]; then icon="--icon icon.ico"; fi
           pyinstaller --noconfirm --onedir $PYI_FLAGS $icon --name "$APP" "$ENTRY"
-
-      - name: Package (Windows)
-        if: matrix.platform == 'Windows'
-        run: Compress-Archive -Path "dist/${{ env.APP }}" -DestinationPath "${{ env.APP }}_Windows.zip"
-
-      - name: Package (Linux)
-        if: matrix.platform == 'Linux'
-        run: tar -czf "${APP}_Linux.tar.gz" -C dist "$APP"
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ${{ matrix.platform }}
-          path: ${{ env.APP }}_${{ matrix.platform }}.*
-          if-no-files-found: error
-
-  release:
-    needs: build
-    if: startsWith(github.ref, 'refs/tags/v')
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/download-artifact@v4
-        with:
-          path: dist
-          merge-multiple: true
-
-      - name: Release notes
-        run: |
-          ver="${GITHUB_REF_NAME#v}"
-          awk -v v="$ver" '/^## / {p = ($2 == v); next} p' CHANGELOG.md > notes.md
-          test -s notes.md || echo "Release $GITHUB_REF_NAME" > notes.md
-          ls -l dist
-
-      - uses: softprops/action-gh-release@v2
-        with:
-          name: ${{ env.TITLE }} ${{ github.ref_name }}
-          body_path: notes.md
-          files: dist/*

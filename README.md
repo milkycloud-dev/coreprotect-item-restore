@@ -1,3 +1,9 @@
+> **Source-Available Engineering Portfolio (All Rights Reserved — View Only)**
+>
+> Author: **Sergi Marchenko** (`admin@milkydev.xyz`, `milkydev.xyz`, `milkycloud-dev`) | Rights Holder: **Inflexus.world / Sergi Marchenko**
+>
+> Public visibility on GitHub is strictly for technical portfolio review and public prior-art attribution and **is NOT a license**. Copying, compiling for deployment, running on third-party servers, commercial exploitation, redistribution, decompilation, or AI/LLM adaptation is strictly prohibited without prior written permission. See [`LICENSE-PROPRIETARY.md`](LICENSE-PROPRIETARY.md), [`NOTICE-PATCHES.md`](NOTICE-PATCHES.md), and the canonical legal registry & DMCA policy at **[https://inflexus.world/abuse](https://inflexus.world/abuse)** (`inflexus.mc@gmail.com`).
+
 <p align="center"><img src="assets/icon.png" width="128" height="128" alt="CoreProtect Item Restore icon"></p>
 
 <h1 align="center">CoreProtect Item Restore</h1>
